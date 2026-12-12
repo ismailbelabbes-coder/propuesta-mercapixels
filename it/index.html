@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercapixels · Macchine arcade fatte in Spagna</title>
+<meta name="description" content="Proposta di restyling per Mercapixels: bartop, lowboy, Big Arcade, arcade da parete, pinball, biliardi, calcio balilla e altro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<!-- Pantalla de carga: arranque de la recreativa (solo la primera visita de la sesión) -->
+<div class="boot" id="boot" role="status" aria-label="Caricamento di Mercapixels">
+  <div class="boot-in">
+    <p class="boot-t">MERCAPIXELS</p>
+    <p class="boot-s">© 2026 EQUIPO MP · MADE IN SPAIN</p>
+    <div class="boot-lane" aria-hidden="true"><i class="eat"></i><i class="px boot-g" data-g="red"></i><i class="px boot-g f" data-g="pink"></i></div>
+    <p class="boot-p"><span id="bootn">00</span>%</p>
+    <p class="boot-c blink" id="bootc">INSERT COIN</p>
+  </div>
+</div>
+<script>if(sessionStorage.mp_boot||matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('boot').remove()</script>
+
+<!--HUD-->
+<header class="hud">
+  <div class="wrap">
+    <div class="top">
+      <div class="score" aria-hidden="true">
+        <div class="hudtxt"><span class="r blink">1UP</span><b>00634</b></div>
+        <div class="hudtxt"><span class="r">HIGH SCORE</span><b>MADE IN ES</b></div>
+      </div>
+      <a class="logo" href="index.html" aria-label="Mercapixels, home"><img src="../assets/logo_mercapixels.jpg" alt="Mercapixels"></a>
+      <div class="right"><details class="langs"><summary>IT</summary><div><a href="../index.html" hreflang="es">ES</a><a href="../pt/index.html" hreflang="pt">PT</a><a href="../fr/index.html" hreflang="fr">FR</a><a href="../it/index.html" hreflang="it" aria-current=true>IT</a><a href="../de/index.html" hreflang="de">DE</a><a href="../nl/index.html" hreflang="nl">NL</a><a href="../en/index.html" hreflang="en">EN</a><a href="../hr/index.html" hreflang="hr">HR</a></div></details><a class="cartlink" href="carrito.html" aria-label="Carrello">CREDITS <b class="cartn" hidden>0</b></a><a class="wa" href="https://wa.me/34644356216" target="_blank" rel="noopener">WHATSAPP</a></div>
+    </div>
+    <nav class="types" aria-label="Tipi di macchina"><a class="srch" href="buscar.html">Cerca</a><a href="maquinas/bartop.html"><img src="../assets/marca/02.jpg" alt="">Bartop</a><a href="maquinas/lowboy.html"><img src="../assets/marca/03.jpg" alt="">Lowboy</a><a href="maquinas/big-arcade.html"><img src="../assets/marca/04.jpg" alt="">Big Arcade</a><a href="maquinas/arcade-pared.html"><img src="../assets/marca/05.jpg" alt="">Arcade da parete</a><a href="maquinas/mandos-hdmi.html"><img src="../assets/marca/01.jpg" alt="">Controller HDMI</a><a href="maquinas/pinball.html"><img src="../assets/marca/06.jpg" alt="">Pinball</a><a href="maquinas/billar-y-mas.html"><img src="../assets/marca/10.jpg" alt="">Biliardo e altro</a><a href="maquinas/boxing-y-gruas.html"><img src="../assets/marca/09.jpg" alt="">Boxing e gru</a><a href="maquinas/neones.html"><img src="../assets/marca/neon-menu.jpg" alt="">Neon</a><a href="maquinas/taburetes.html"><img src="../assets/marca/08.jpg" alt="">Sgabelli</a><a href="maquinas/muebles.html"><img src="../assets/marca/09.jpg" alt="">Mobili</a></nav>
+  </div>
+</header>
+<!--/HUD-->
+
+<main>
+<!-- HERO: la habitación central del laberinto -->
+<section class="hero">
+  <div class="wrap">
+    <div class="room">
+      <i class="pp a"></i><i class="pp b"></i><i class="pp c"></i><i class="pp d"></i>
+      <div>
+        <span class="ready blink">READY!</span>
+        <h1>Macchine arcade <small>fatte in Spagna</small></h1>
+        <p><b>Bartop, Lowboy, Big Arcade e arcade da parete</b> fabbricate su ordinazione, con migliaia di giochi degli 80 e 90. E in più pinball, biliardi, calcio balilla e neon.</p>
+        <div class="cta">
+          <a class="btn" href="#elige">Scegli la tua macchina <i>▶</i></a>
+          <a class="ghostbtn" href="juegos.html">Vedi l'elenco dei giochi</a>
+        </div>
+        <div class="chips"><span>Su ordinazione, 18-22 giorni</span><span>Spedizione in Spagna peninsulare da 54 €</span><span>Fino a 6 rate</span></div>
+      </div>
+      <div class="house hall" id="hall" aria-roledescription="carrusel" aria-label="Le nostre macchine">
+        <div class="stage" id="stage"></div>
+        <i class="g l px" data-g="red"></i>
+        <i class="g r px" data-g="cyan"></i>
+        <button class="hall-nav prev" type="button" id="hprev" aria-label="Macchina precedente">◀</button>
+        <button class="hall-nav next" type="button" id="hnext" aria-label="Macchina successiva">▶</button>
+        <a class="hall-cap" id="hcap" href="#elige"><span class="label">Player select</span><b id="hn"></b><small><span id="hall-from">Da</span> <em id="hp"></em></small></a>
+        <canvas id="scr" width="188" height="144" hidden></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="lane" aria-hidden="true"><i class="eat"></i><i class="s px" data-g="red"></i><i class="s px" data-g="pink"></i><i class="s px" data-g="cyan"></i><i class="s px" data-g="orange"></i></div></div>
+
+<!-- ELIGE TU MÁQUINA: pantalla de presentación, por tipo de máquina -->
+<section id="elige" aria-labelledby="t-sel">
+  <div class="wrap attract">
+    <div class="room">
+      <span class="label">Stage 01</span>
+      <h2 id="t-sel">Scegli la tua macchina</h2>
+      <div class="cols" aria-hidden="true"><span></span><span>Macchina</span><span>Da</span><span>Mod.</span></div>
+      <ul class="list" id="list"></ul>
+    </div>
+    <div class="room pv" aria-live="polite">
+      <div class="pic"><img id="pv-img" src="../assets/web/big_215.webp" alt=""></div>
+      <h3 id="pv-n">Big Arcade</h3>
+      <p id="pv-t"></p>
+      <div><a class="btn" id="pv-a" href="#"><span id="pv-b">Vedi i modelli</span> <i>▶</i></a></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="lane" aria-hidden="true"><i class="eat"></i><i class="s px" data-g="red"></i><i class="s px" data-g="pink"></i><i class="s px" data-g="cyan"></i><i class="s px" data-g="orange"></i></div></div>
+
+<!-- LO MÁS JUGADO -->
+<section aria-labelledby="t-pop">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="label">Stage 02</span><h2 id="t-pop">I più giocati</h2></div>
+      <a class="btn" href="#elige">Vedi tutte le macchine <i>▶</i></a>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- POWER PELLETS -->
+<section aria-labelledby="t-why">
+  <div class="wrap">
+    <div class="room why">
+      <span class="label" style="display:block;text-align:center">Power pellets</span>
+      <h2 id="t-why">Che non manchino mai i pixel</h2>
+      <div class="perks">
+        <div class="perk"><div class="icons"><i class="big"></i><i class="fr px" data-g="fright"></i></div><h3>Fatte in Spagna</h3><p>Produzione su ordinazione con garanzia spagnola, in 18-22 giorni lavorativi.</p></div>
+        <div class="perk"><div class="icons"><i class="big"></i><i class="fr px" data-g="fright"></i></div><h3>Spedizione protetta</h3><p>Imballaggio di sicurezza e tracciamento. Spagna peninsulare da 54 €, anche Portogallo ed Europa.</p></div>
+        <div class="perk"><div class="icons"><i class="big"></i><i class="fr px" data-g="fright"></i></div><h3>Paga a rate</h3><p>Con Aplazame fino a 6 mesi, in pochi minuti e senza scartoffie.</p></div>
+        <div class="perk"><div class="icons"><i class="big"></i><i class="fr px" data-g="fright"></i></div><h3>A modo tuo</h3><p>Design di catalogo o personalizzati, con la vinilica che vuoi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS: configurador -->
+<section aria-labelledby="t-cus">
+  <div class="wrap bonus">
+    <div class="room">
+      <span class="label">Bonus stage</span>
+      <h2 id="t-cus">Personalizza la tua arcade</h2>
+      <p class="lead">Ogni macchina viene montata per te. Scegli gli extra prima di premere start.</p>
+      <a class="btn" href="p/235.html">Configura la mia <i>▶</i></a>
+    </div>
+    <div class="room" style="padding:30px 40px">
+      <ul class="table">
+        <li><b>Schermo</b><span>22" o 24" panoramico</span></li>
+        <li><b>Sistema</b><span>Pandora o Raspberry Pi 5<small>Fino a 14.000 giochi, compatibile con pistole e controller</small></span></li>
+        <li><b>Joystick</b><span>Pallina, bat-top o semiprofessionale<small>8 direzioni, come quello delle sale giochi</small></span></li>
+        <li><b>Marquee</b><span>Illuminata o non illuminata</span></li>
+        <li><b>Gettoniera</b><span>Da 1 €, come in sala</span></li>
+        <li><b>Ruote</b><span>Per spostarla facilmente<small>Alza l'altezza di circa 5 cm</small></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2 JUGADORES -->
+<section aria-labelledby="t-biz">
+  <div class="wrap">
+    <div class="room biz">
+      <div><span class="label">2 players</span><h2 id="t-biz">Hai un'attività?</h2><p style="color:var(--mute);margin-top:16px">Recreative professionali per sale giochi, fiere, bar e hotel, e programmi per vendere o noleggiare arcade.</p></div>
+      <div class="row">
+        <a href="maquinas/boxing-y-gruas.html"><b>Boxing, gru e VR</b><small>Recreative professionali</small></a>
+        <a href="negocios.html#id-alquiler"><b>Noleggio per eventi</b><small>Matrimoni, aziende, compleanni</small></a>
+        <a href="negocios.html"><b>Distribuzione</b><small>Vendi le nostre macchine</small></a>
+        <a href="negocios.html"><b>Dropshipping</b><small>Senza magazzino né investimento</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VÍDEOS: sus máquinas funcionando (YouTube, se carga al pulsar) -->
+<section aria-labelledby="t-vid">
+  <div class="wrap">
+    <div class="room videos">
+      <span class="label">Attract mode</span>
+      <h2 id="t-vid">Guardale in azione</h2>
+      <div class="vids">
+        <button class="vid" type="button" data-v="zshVRpajIVs" style="background-image:url(https://i.ytimg.com/vi/zshVRpajIVs/hqdefault.jpg)" aria-label="Guarda il video di Mercapixels"><span></span></button>
+        <button class="vid" type="button" data-v="-BFWYKfxTXQ" style="background-image:url(https://i.ytimg.com/vi/-BFWYKfxTXQ/hqdefault.jpg)" aria-label="Guarda il video di Mercapixels"><span></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTINUE -->
+<section aria-labelledby="t-cont">
+  <div class="wrap">
+    <div class="room cont">
+      <div class="gs" aria-hidden="true"><i class="px" data-g="red"></i><i class="px" data-g="pink"></i><i class="px" data-g="cyan"></i><i class="px" data-g="orange"></i></div>
+      <h2 id="t-cont">Continue? <b id="cd">9</b></h2>
+      <p>Hai dubbi su misure, giochi o spedizioni? Ti rispondiamo su WhatsApp o per telefono.</p>
+      <div class="row">
+        <a class="btn" href="https://wa.me/34644356216" target="_blank" rel="noopener">WhatsApp 644 35 62 16 <i>▶</i></a>
+        <a class="ghostbtn" href="tel:+34960825370">Chiama il 960 825 370</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!--FOOT-->
+<footer>
+  <div class="wrap">
+    <nav><a href="envios.html">Spedizioni</a><a href="financiacion.html">Finanziamento</a><a href="como-comprar.html">Come acquistare</a><a href="juegos.html">Elenco dei giochi</a><a href="negocios.html">Attività</a><a href="nosotros.html">Chi siamo</a><a href="contacto.html">Contatti</a></nav>
+    <span class="credit">CREDIT 00 · PROPOSTA DI DESIGN</span>
+    <nav class="legal"><a href="https://mercapixels.com/it/content/2-aviso-legal">Avviso legale</a><a href="https://mercapixels.com/it/content/3-terminos-y-condiciones-de-uso">Termini e condizioni</a><a href="https://mercapixels.com/it/content/15-politica-de-privacidad">Privacy</a><a href="https://mercapixels.com/it/content/11-politica-de-cookies">Cookie</a><a href="https://mercapixels.com/it/content/12-politica-de-desestimiento">Recesso</a><a href="https://www.cttexpress.com/localizador-de-envios/">Segui la mia spedizione</a></nav>
+    <nav class="social"><a href="mailto:info@mercapixels.com">info@mercapixels.com</a><a href="https://www.instagram.com/mercapixels">Instagram</a><a href="https://www.facebook.com/mercapixels.mp">Facebook</a><a href="https://www.youtube.com/channel/UCQk4n_TqdD4J1_QMj0gHWgA">YouTube</a></nav>
+  </div>
+</footer>
+<!--/FOOT-->
+
+<script src="../assets/site.js"></script>
+<script>
+// Elige tu máquina: nº de artículos y precio mínimo reales de cada categoría de mercapixels.com
+const M=[{"n": "Bartop", "i": "02", "img": "bartop_165", "p": "79 €", "c": 42, "u": "maquinas/bartop.html", "t": "La recreativa da tavolo più famosa."}, {"n": "Lowboy", "i": "03", "img": "lowboy_36", "p": "710 €", "c": 53, "u": "maquinas/lowboy.html", "t": "Mobile arcade completo per giocare seduti, all'altezza del divano o dello sgabello.."}, {"n": "Big Arcade", "i": "04", "img": "big_215", "p": "930 €", "c": 66, "u": "maquinas/big-arcade.html", "t": "Il mitico modello delle sale giochi: 169 cm, due giocatori e in piedi, come in sala.."}, {"n": "Arcade da parete", "i": "05", "img": "pared_1064", "p": "610 €", "c": 79, "u": "maquinas/arcade-pared.html", "t": "Originale, comoda, compatta e unica nel suo genere."}, {"n": "Controller HDMI", "i": "01", "img": "mando_589", "p": "149 €", "c": 59, "u": "maquinas/mandos-hdmi.html", "t": "Controller arcade portatili: li colleghi alla tv via HDMI e giocate in due.."}, {"n": "Pinball", "i": "06", "img": "pinball_1137", "p": "57 €", "c": 40, "u": "maquinas/pinball.html", "t": "Pinball virtuale con centinaia di tavoli, da tavolo o a grandezza reale, e flipper classici.."}, {"n": "Biliardo e altro", "i": "10", "img": "billares_472", "p": "29,90 €", "c": 125, "u": "maquinas/billar-y-mas.html", "t": "Biliardi, calcio balilla, air hockey, freccette e ping pong per la sala giochi.."}, {"n": "Boxing e gru", "i": "09", "img": "otros_1039", "p": "97 €", "c": 25, "u": "maquinas/boxing-y-gruas.html", "t": "Recreative professionali per sale giochi, fiere, bar e hotel.."}, {"n": "Neon", "i": "neon-menu", "img": "neones_1015", "p": "65 €", "c": 59, "u": "maquinas/neones.html", "t": "Insegne al neon per casa o attività, anche personalizzate.."}, {"n": "Sgabelli", "i": "08", "img": "taburetes_875", "p": "125 €", "c": 74, "u": "maquinas/taburetes.html", "t": "Sgabelli arcade imbottiti con design retro, abbinati alla tua macchina.."}, {"n": "Mobili", "i": "09", "img": null, "p": "49 €", "c": 12, "u": "maquinas/muebles.html", "t": "Kit di mobile e vinili per montare la tua arcade.."}];
+const list=$('list');
+const show=(m,a)=>{
+  list.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a));
+  const im=$('pv-img');im.className=m.img?'':'icon';im.src=m.img?`../assets/web/${m.img}.webp`:`../assets/marca/${m.i}.jpg`;im.alt=m.n;
+  $('pv-n').textContent=m.n;$('pv-t').textContent=m.t;$('pv-a').href=a.href;$('pv-b').textContent=m.b;
+};
+M.forEach((m,k)=>{
+  const li=document.createElement('li');
+  li.innerHTML=`<a href="${m.u}"><img src="../assets/marca/${m.i}.jpg" alt=""><span class="n">${m.n}</span><span class="p">${m.p}</span><span class="c">${m.c}</span></a>`;
+  const a=li.firstChild;a.addEventListener('mouseenter',()=>show(m,a));a.addEventListener('focus',()=>show(m,a));
+  list.append(li);if(k===2)show(m,a);
+});
+
+// Lo más jugado: productos de "Lo más popular" de su portada
+const POP=[["235", "Big Arcade", "Dragon Ball Z Especial", "930 €", "p/235.html"], ["195", "Arcade da parete", "Diseño Route 66 2 Jugadores Nevada", "610 €", "p/195.html"], ["705", "Bartop", "Arale Gran Tamaño", "664 €", "p/705.html"], ["193", "Big Arcade", "Regreso Al Futuro", "930 €", "p/193.html"], ["494", "Arcade da parete", "Heman para 2 Jugadores", "610 €", "p/494.html"], ["989", "Controller HDMI", "Castlevania", "295 €", "p/989.html"], ["1040", "Boxing e gru", "Máquina de boxeo COMBO BALL boxing puñetazo atracciones", "5.299 €", "p/1040.html"], ["576", "Air hockey", "Mesa Air Hochey Modelo Alabama 7FT Nuevo", "879 €", "p/576.html"]];
+$('cards').innerHTML=POP.map(([id,t,n,p,u])=>`<a class="card room" href="${u}"><div class="ph"><img src="../assets/pop/${id}_cut.webp" alt="${t} ${n}" loading="lazy"></div><span class="t">${t}</span><strong>${n}</strong><span class="pr">${p}</span></a>`).join('');
+
+// Héroe: selección de jugador con sus máquinas; la de pared lleva la pantalla encendida
+const HALL=M.filter(m=>m.img&&['Big Arcade','Lowboy','Bartop','Arcade pared','Pinball','Boxing y grúas'].includes(m.n)||m.img&&['big_215','lowboy_36','bartop_165','pared_1064','pinball_1137','otros_1039'].includes(m.img));
+const stage=$('stage');let cur=HALL.findIndex(m=>m.img==='pared_1064'),timer;
+stage.innerHTML=HALL.map(m=>`<a class="mach" href="${m.u}" tabindex="-1"><img src="../assets/web/${m.img}.webp" alt="${m.n}">${m.img==='pared_1064'?'<span class="screen"></span>':''}</a>`).join('');
+stage.querySelector('.screen').append($('scr'));$('scr').hidden=false;
+const figs=[...stage.children];
+const go=k=>{cur=(k+HALL.length)%HALL.length;const n=HALL.length;
+  figs.forEach((f,i)=>{let d=(i-cur+n)%n;if(d>n/2)d-=n;f.dataset.pos=Math.abs(d)>2?'off':d});
+  const m=HALL[cur];$('hn').textContent=m.n;$('hp').textContent=m.p;$('hcap').href=m.u;
+  stage.classList.remove('flash');void stage.offsetWidth;stage.classList.add('flash')};
+const auto=()=>{clearInterval(timer);if(!still)timer=setInterval(()=>go(cur+1),3600)};
+$('hprev').onclick=()=>{go(cur-1);auto()};$('hnext').onclick=()=>{go(cur+1);auto()};
+figs.forEach((f,i)=>f.addEventListener('click',e=>{if(i!==cur){e.preventDefault();go(i);auto()}}));
+$('hall').addEventListener('mouseenter',()=>clearInterval(timer));$('hall').addEventListener('mouseleave',auto);
+go(cur);auto();
+
+// Pantalla de la Big Arcade encendida: su fantasma recorre un laberinto comiendo puntos (demo en bucle)
+const cv=$('scr'),cx=cv.getContext('2d');
+const pix=(rows,pal,x,y)=>rows.forEach((r,j)=>[...r].forEach((c,i)=>{if(pal[c]){cx.fillStyle=pal[c];cx.fillRect(Math.round(x)+i,Math.round(y)+j,1,1)}}));
+const RED={R:'#E30613',W:'#fff',G:'#1FA64A',B:'#2552D9',O:'#E30613',P:'#E5589B'},PINK={...RED,R:'#FFB8DE'},BLUE={R:'#2121FF',W:'#FFB8AE'};
+const L={x0:14,y0:30,x1:174,y1:132},LW=L.x1-L.x0,LH=L.y1-L.y0,PER=2*(LW+LH),CORN=[0,LW,LW+LH,2*LW+LH];
+const at=d=>{d=((d%PER)+PER)%PER;if(d<LW)return[L.x0+d,L.y0];d-=LW;if(d<LH)return[L.x1,L.y0+d];d-=LH;if(d<LW)return[L.x1-d,L.y1];return[L.x0,L.y1-(d-LW)]};
+let pel,score=630,pos=0,scared=0,t0=0;
+const fill=()=>{pel=CORN.map(d=>({d,big:1}));for(let d=8;d<PER;d+=8)if(CORN.every(c=>Math.abs(c-d)>5))pel.push({d,big:0})};
+fill();
+const frame=t=>{
+  const dt=Math.min(.05,(t-t0)/1000||0);t0=t;pos=(pos+40*dt)%PER;scared=Math.max(0,scared-dt);
+  pel=pel.filter(o=>{const gone=((pos-o.d+PER)%PER)<4;if(gone){score+=o.big?50:10;if(o.big)scared=3}return!gone});
+  if(!pel.length)fill();
+  cx.fillStyle='#000';cx.fillRect(0,0,188,144);
+  cx.font='8px "Press Start 2P"';cx.textBaseline='top';
+  cx.fillStyle='#E30613';cx.fillText('1UP',6,4);cx.fillStyle='#fff';cx.fillText(String(score).padStart(5,'0'),40,4);
+  cx.fillStyle='#FFD400';cx.fillText('CREDIT 1',118,4);
+  cx.strokeStyle='#2121DE';cx.lineWidth=1.5;
+  [[3,18,182,123],[6,21,176,117],[26,42,136,78],[29,45,130,72]].forEach(r=>cx.strokeRect(...r));
+  cx.fillStyle='#FFD400';cx.textAlign='center';cx.fillText('MERCAPIXELS',94,68);
+  cx.fillStyle='#fff';if(Math.floor(t/600)%2)cx.fillText('PRESS START',94,92);cx.textAlign='left';
+  pel.forEach(o=>{const[x,y]=at(o.d);cx.fillStyle='#FFB897';if(o.big){if(Math.floor(t/250)%2)cx.fillRect(x-3,y-3,6,6)}else cx.fillRect(x-1,y-1,2,2)});
+  const f=Math.floor(t/150)%2,[rx,ry]=at(pos),[px,py]=at(pos-34);
+  pix(scared?fright(f):ghostRows('o','o',f),scared?BLUE:PINK,px-8,py-8);
+  pix(ghostRows('tri','x',f),RED,rx-8,ry-8);
+};
+let on=false;const loop=t=>{if(on){frame(t);requestAnimationFrame(loop)}};
+document.fonts.ready.then(()=>{
+  if(still)return frame(1000);
+  new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was){t0=performance.now();requestAnimationFrame(loop)}}).observe(cv);
+});
+
+// Pantalla de carga: cuenta 0-100 %, su fantasma se come los puntos, "READY!" y se apaga como un CRT
+const boot=$('boot');
+if(boot){
+  sessionStorage.mp_boot=1;let t0=0,done=false;
+  const end=()=>{if(done)return;done=true;$('bootc').textContent='READY!';$('bootc').classList.remove('blink');setTimeout(()=>{boot.classList.add('out');setTimeout(()=>boot.remove(),500)},450)};
+  const step=t=>{t0||(t0=t);const k=Math.min(1,(t-t0)/1500);boot.style.setProperty('--k',k);$('bootn').textContent=String(Math.round(k*100)).padStart(2,'0');k<1?requestAnimationFrame(step):end()};
+  requestAnimationFrame(step);
+  addEventListener('keydown',end,{once:true});boot.addEventListener('click',end);
+}
+
+document.querySelectorAll('.vid').forEach(b=>b.onclick=()=>{b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1" title="Mercapixels" allow="autoplay; encrypted-media" allowfullscreen></iframe>`});
+
+// Continue? cuenta atrás
+let n=9;setInterval(()=>{n=n?n-1:9;$('cd').textContent=n},1000);
+</script>
+</body>
+</html>
